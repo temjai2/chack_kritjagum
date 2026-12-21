@@ -1,15 +1,16 @@
 /**
  * ระบบเช็คชื่อกิจกรรมกีฬาสี - Google Apps Script Backend
+ * หมายเหตุ: ควรบันทึกเป็นไฟล์ Code.gs ใน Google Apps Script (ไม่ใช่ .json)
  * ผู้จัดทำหน้าเว็บ: ครูปานเทพ รัตนอัมพร | Com&IT NEWs
  * Timezone: Asia/Bangkok
  */
 const CONFIG = {
-  SPREADSHEET_ID: '1lZ8vX8Q091DD-1RCG4Po20l4ObIhKtnjHuSO-CNAGxg',
+  SPREADSHEET_ID: 'ใส่_SPREADSHEET_ID_ของคุณ', // ควรตั้งค่าใน Script Properties แทนการฝังไว้ใน Public GitHub
   SHEET_NAME: 'รายชื่อนักศึกษา',
   LOG_SHEET_NAME: 'ประวัติการเช็คชื่อ',
   TIMEZONE: 'Asia/Bangkok',
   ADMIN_USER: 'admin',
-  ADMIN_PASSWORD: '1234', // เปลี่ยนรหัสผ่านนี้ก่อนใช้งานจริง
+  ADMIN_PASSWORD: 'CHANGE_ME_BEFORE_DEPLOY', // เปลี่ยนรหัสผ่านก่อนใช้งานจริง
   SESSION_SECONDS: 21600
 };
 
@@ -26,6 +27,43 @@ function doGet() {
     .setTitle('ระบบเช็คชื่อกิจกรรมกีฬาสี')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+/** รับคำขอจากหน้าเว็บ index.html บน GitHub Pages ผ่าน fetch() */
+function doPost(e) {
+  try {
+    const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    const action = body.action;
+    let result = { success: false, message: 'ไม่รู้จักคำสั่ง (Unknown action)' };
+
+    if (action === 'getHealth') {
+      result = getHealth();
+    } else if (action === 'registerStudent') {
+      result = registerStudent(body.form);
+    } else if (action === 'adminLogin') {
+      result = adminLogin(body.username, body.password);
+    } else if (action === 'adminLogout') {
+      result = adminLogout(body.token);
+    } else if (action === 'getDashboardData' || action === 'getDashboard') {
+      result = getDashboard(body.token);
+    } else if (action === 'updateStatus' || action === 'updateAttendance') {
+      result = updateAttendance(body.token, body.studentId, body.status);
+    } else if (action === 'deleteStudent') {
+      result = deleteStudent(body.token, body.studentId);
+    }
+
+    return jsonResponse_(result);
+  } catch (err) {
+    const msg = err.message || 'เกิดข้อผิดพลาดฝั่งเซิร์ฟเวอร์';
+    const unauthorized = msg.includes('เซสชันหมดอายุ') || msg.includes('ไม่มีสิทธิ์');
+    return jsonResponse_({ success: false, unauthorized: unauthorized, message: msg });
+  }
+}
+
+function jsonResponse_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
 /** เรียกใช้ครั้งแรกจาก Apps Script เพื่อเตรียมชีตและหัวตาราง */
@@ -152,12 +190,22 @@ function getDashboard(token) {
   for (let i = 1; i < values.length; i++) {
     const r = values[i];
     if (!r[0]) continue;
+    const attendanceTime = formatCellDateTime_(r[11]);
     students.push({
-      row: i + 1, studentId: String(r[0]), prefix: String(r[1] || ''),
-      firstName: String(r[2] || ''), lastName: String(r[3] || ''),
-      level: String(r[4] || ''), major: String(r[5] || ''), year: String(r[6] || ''),
-      room: String(r[7] || ''), color: String(r[8] || ''), status: String(r[9] || 'ไม่มา'),
-      registeredDate: formatCellDate_(r[10]), attendanceTime: formatCellDateTime_(r[11]),
+      row: i + 1,
+      studentId: String(r[0]),
+      prefix: String(r[1] || ''),
+      firstName: String(r[2] || ''),
+      lastName: String(r[3] || ''),
+      level: String(r[4] || ''),
+      major: String(r[5] || ''),
+      year: String(r[6] || ''),
+      room: String(r[7] || ''),
+      color: String(r[8] || ''),
+      status: String(r[9] || 'ไม่มา'),
+      registeredDate: formatCellDate_(r[10]),
+      attendanceTime: attendanceTime,
+      timestamp: attendanceTime, // เผื่อรองรับฟิลด์ timestamp ในตารางหน้าเว็บ
       updatedBy: String(r[12] || '')
     });
   }
@@ -166,20 +214,23 @@ function getDashboard(token) {
 }
 
 function buildSummary_(students) {
-  const summary = { total: students.length, present: 0, absent: 0, byColor: {}, byMajor: {} };
-  COLORS.forEach(c => summary.byColor[c] = { total: 0, present: 0, absent: 0 });
+  const total = students.length;
+  let present = 0;
+  let absent = 0;
+  const byColor = {};
+  const byMajor = {};
+  COLORS.forEach(c => { byColor[c] = 0; });
+
   students.forEach(s => {
     const isPresent = s.status === 'มา';
-    if (isPresent) summary.present++; else summary.absent++;
-    if (!summary.byColor[s.color]) summary.byColor[s.color] = { total: 0, present: 0, absent: 0 };
-    summary.byColor[s.color].total++;
-    summary.byColor[s.color][isPresent ? 'present' : 'absent']++;
+    if (isPresent) present++; else absent++;
+    byColor[s.color] = (byColor[s.color] || 0) + 1;
     const key = s.major || 'ไม่ระบุ';
-    if (!summary.byMajor[key]) summary.byMajor[key] = { total: 0, present: 0, absent: 0 };
-    summary.byMajor[key].total++;
-    summary.byMajor[key][isPresent ? 'present' : 'absent']++;
+    byMajor[key] = (byMajor[key] || 0) + 1;
   });
-  return summary;
+
+  const rate = total > 0 ? Math.round((present / total) * 100) : 0;
+  return { total, present, absent, rate, byColor, byMajor };
 }
 
 function updateAttendance(token, studentId, status) {
@@ -201,7 +252,15 @@ function updateAttendance(token, studentId, status) {
         sheet.getRange(row, 10).setValue(status);
         sheet.getRange(row, 12).setValue(timeText);
         sheet.getRange(row, 13).setValue('admin');
-        getLogSheet_().appendRow([timeText, String(studentId), `${sheet.getRange(row, 2).getValue()}${sheet.getRange(row, 3).getValue()} ${sheet.getRange(row, 4).getValue()}`, sheet.getRange(row, 9).getValue(), oldStatus, status, 'admin']);
+        getLogSheet_().appendRow([
+          timeText,
+          String(studentId),
+          `${sheet.getRange(row, 2).getValue()}${sheet.getRange(row, 3).getValue()} ${sheet.getRange(row, 4).getValue()}`,
+          sheet.getRange(row, 9).getValue(),
+          oldStatus,
+          status,
+          'admin'
+        ]);
         return { success: true, message: 'อัปเดตสถานะเรียบร้อย', attendanceTime: timeText };
       }
     }
@@ -234,6 +293,7 @@ function getMainSheet_() {
   }
   return sheet;
 }
+
 function getLogSheet_() {
   const ss = SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
   let sheet = ss.getSheetByName(CONFIG.LOG_SHEET_NAME);
@@ -244,6 +304,7 @@ function getLogSheet_() {
   }
   return sheet;
 }
+
 function now_() { return Utilities.formatDate(new Date(), CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm:ss'); }
 function formatCellDate_(v) {
   if (!v) return '';
