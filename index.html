@@ -12,140 +12,41 @@
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
-    :root{
-      --bg:#f4f8ff;
-      --surface:rgba(255,255,255,.78);
-      --surface-solid:#ffffff;
-      --text:#1e293b;
-      --muted:#64748b;
-      --line:rgba(148,163,184,.22);
-      --shadow:0 16px 42px rgba(37,99,235,.08),0 4px 12px rgba(15,23,42,.04);
-    }
-    body.dark{
-      --bg:#0b1222;
-      --surface:rgba(20,30,52,.78);
-      --surface-solid:#16223a;
-      --text:#eef4ff;
-      --muted:#9fb0cc;
-      --line:rgba(148,163,184,.16);
-      --shadow:0 20px 50px rgba(0,0,0,.35);
-    }
+    :root{--bg:#f4f8ff;--surface:rgba(255,255,255,.78);--surface-solid:#ffffff;--text:#1e293b;--muted:#64748b;--line:rgba(148,163,184,.22);--shadow:0 16px 42px rgba(37,99,235,.08),0 4px 12px rgba(15,23,42,.04)}
+    body.dark{--bg:#0b1222;--surface:rgba(20,30,52,.78);--surface-solid:#16223a;--text:#eef4ff;--muted:#9fb0cc;--line:rgba(148,163,184,.16);--shadow:0 20px 50px rgba(0,0,0,.35)}
     *{box-sizing:border-box}
-    body{
-      font-family:'Kanit',sans-serif;
-      color:var(--text);
-      min-height:100vh;
-      transition:background .3s,color .3s;
-      background-color:var(--bg);
-      background-image:
-        radial-gradient(at 8% 12%, rgba(56,189,248,.22) 0px, transparent 48%),
-        radial-gradient(at 92% 10%, rgba(251,146,60,.18) 0px, transparent 45%),
-        radial-gradient(at 85% 88%, rgba(52,211,153,.18) 0px, transparent 50%),
-        radial-gradient(at 12% 85%, rgba(167,139,250,.18) 0px, transparent 48%);
-      background-attachment:fixed;
-    }
-    body.dark{
-      background-image:
-        radial-gradient(at 10% 10%, rgba(56,189,248,.14) 0px, transparent 48%),
-        radial-gradient(at 90% 15%, rgba(244,63,94,.12) 0px, transparent 45%),
-        radial-gradient(at 80% 90%, rgba(16,185,129,.12) 0px, transparent 50%),
-        radial-gradient(at 15% 85%, rgba(139,92,246,.14) 0px, transparent 48%);
-    }
-    .glass{
-      background:var(--surface);
-      backdrop-filter:blur(20px);
-      -webkit-backdrop-filter:blur(20px);
-      border:1px solid rgba(255,255,255,.68);
-      box-shadow:var(--shadow);
-    }
+    body{font-family:'Kanit',sans-serif;color:var(--text);min-height:100vh;transition:background .3s,color .3s;background-color:var(--bg);background-image:radial-gradient(at 8% 12%,rgba(56,189,248,.22) 0px,transparent 48%),radial-gradient(at 92% 10%,rgba(251,146,60,.18) 0px,transparent 45%),radial-gradient(at 85% 88%,rgba(52,211,153,.18) 0px,transparent 50%),radial-gradient(at 12% 85%,rgba(167,139,250,.18) 0px,transparent 48%);background-attachment:fixed}
+    body.dark{background-image:radial-gradient(at 10% 10%,rgba(56,189,248,.14) 0px,transparent 48%),radial-gradient(at 90% 15%,rgba(244,63,94,.12) 0px,transparent 45%),radial-gradient(at 80% 90%,rgba(16,185,129,.12) 0px,transparent 50%),radial-gradient(at 15% 85%,rgba(139,92,246,.14) 0px,transparent 48%)}
+    .glass{background:var(--surface);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.68);box-shadow:var(--shadow)}
     body.dark .glass{border-color:rgba(148,163,184,.15)}
     .muted{color:var(--muted)}
     .surface{background:var(--surface-solid)}
-    .title-gradient{
-      background:linear-gradient(135deg,#2563eb 0%,#0ea5e9 50%,#10b981 100%);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-    }
-    body.dark .title-gradient{
-      background:linear-gradient(135deg,#60a5fa 0%,#38bdf8 50%,#34d399 100%);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-    }
-    .field{
-      width:100%;
-      border:1.5px solid var(--line);
-      background:var(--surface-solid);
-      color:var(--text);
-      border-radius:15px;
-      padding:11px 14px;
-      outline:none;
-      transition:border-color .2s,box-shadow .2s,transform .15s;
-    }
-    .field:focus{
-      border-color:#38bdf8;
-      box-shadow:0 0 0 4px rgba(56,189,248,.18);
-    }
+    .title-gradient{background:linear-gradient(135deg,#2563eb 0%,#0ea5e9 50%,#10b981 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    body.dark .title-gradient{background:linear-gradient(135deg,#60a5fa 0%,#38bdf8 50%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .field{width:100%;border:1.5px solid var(--line);background:var(--surface-solid);color:var(--text);border-radius:15px;padding:11px 14px;outline:none;transition:border-color .2s,box-shadow .2s,transform .15s}
+    .field:focus{border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.18)}
     .field::placeholder{color:var(--muted)}
     .btn{transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
     .btn:hover{transform:translateY(-2px)}
     .btn:active{transform:scale(.97)}
-
-    .color-card{
-      position:relative;
-      overflow:hidden;
-      isolation:isolate;
-      transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s;
-      border:1px solid rgba(255,255,255,.35);
-    }
-    .color-card:before{
-      content:'';
-      position:absolute;
-      inset:0;
-      background:linear-gradient(135deg,rgba(255,255,255,.34),transparent 58%);
-      z-index:-1;
-    }
-    .color-card:after{
-      content:'';
-      position:absolute;
-      width:150px;
-      height:150px;
-      border-radius:50%;
-      background:rgba(255,255,255,.14);
-      bottom:-45px;
-      right:-35px;
-      z-index:-1;
-      transition:transform .35s;
-    }
+    .color-card{position:relative;overflow:hidden;isolation:isolate;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s;border:1px solid rgba(255,255,255,.35)}
+    .color-card:before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.34),transparent 58%);z-index:-1}
+    .color-card:after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.14);bottom:-45px;right:-35px;z-index:-1;transition:transform .35s}
     .color-card:hover{transform:translateY(-8px) scale(1.01)}
     .color-card:hover:after{transform:scale(1.22)}
-    .red-card{
-      background:linear-gradient(135deg,#fb7185 0%,#ef4444 52%,#dc2626 100%);
-      box-shadow:0 16px 34px rgba(239,68,68,.24);
-    }
+    .red-card{background:linear-gradient(135deg,#fb7185 0%,#ef4444 52%,#dc2626 100%);box-shadow:0 16px 34px rgba(239,68,68,.24)}
     .red-card:hover{box-shadow:0 24px 48px rgba(239,68,68,.36)}
-    .yellow-card{
-      background:linear-gradient(135deg,#facc15 0%,#f59e0b 55%,#ea580c 100%);
-      box-shadow:0 16px 34px rgba(245,158,11,.24);
-    }
+    .yellow-card{background:linear-gradient(135deg,#facc15 0%,#f59e0b 55%,#ea580c 100%);box-shadow:0 16px 34px rgba(245,158,11,.24)}
     .yellow-card:hover{box-shadow:0 24px 48px rgba(245,158,11,.36)}
     .yellow-card h3,.yellow-card p{text-shadow:0 1px 6px rgba(146,64,14,.25)}
-    .green-card{
-      background:linear-gradient(135deg,#34d399 0%,#10b981 52%,#059669 100%);
-      box-shadow:0 16px 34px rgba(16,185,129,.24);
-    }
+    .green-card{background:linear-gradient(135deg,#34d399 0%,#10b981 52%,#059669 100%);box-shadow:0 16px 34px rgba(16,185,129,.24)}
     .green-card:hover{box-shadow:0 24px 48px rgba(16,185,129,.36)}
-    .blue-card{
-      background:linear-gradient(135deg,#38bdf8 0%,#0ea5e9 50%,#2563eb 100%);
-      box-shadow:0 16px 34px rgba(14,165,233,.25);
-    }
+    .blue-card{background:linear-gradient(135deg,#38bdf8 0%,#0ea5e9 50%,#2563eb 100%);box-shadow:0 16px 34px rgba(14,165,233,.25)}
     .blue-card:hover{box-shadow:0 24px 48px rgba(37,99,235,.36)}
-
     .status-dot{width:9px;height:9px;border-radius:50%;background:#10b981;display:inline-block;box-shadow:0 0 0 0 rgba(16,185,129,.65);animation:pulse 1.8s infinite}
     @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
-
     .fab-menu{opacity:0;pointer-events:none;transform:translateY(10px);transition:.2s}
     .fab-menu.open{opacity:1;pointer-events:auto;transform:translateY(0)}
-
     .table-wrap{overflow:auto;border-radius:20px;border:1px solid var(--line)}
     table{border-collapse:separate;border-spacing:0;width:100%;min-width:920px}
     th{background:linear-gradient(180deg,rgba(56,189,248,.12),rgba(59,130,246,.07));font-weight:600;text-align:left;white-space:nowrap;color:var(--text)}
@@ -156,7 +57,6 @@
     .badge-absent{background:rgba(244,63,94,.13);color:#e11d48;border:1px solid rgba(244,63,94,.22)}
     body.dark .badge-present{color:#34d399}
     body.dark .badge-absent{color:#fb7185}
-
     .kpi-card{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
     .kpi-card:hover{transform:translateY(-3px)}
     .hidden-view{display:none!important}
@@ -210,52 +110,25 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
           <button class="color-card red-card rounded-[28px] p-6 sm:p-7 text-white text-left min-h-[195px]" onclick="chooseColor('แดง')">
-            <div class="flex justify-between items-start">
-              <span class="rounded-2xl bg-white/25 backdrop-blur-sm w-14 h-14 flex items-center justify-center text-2xl shadow-inner"><i class="fa-solid fa-fire-flame-curved"></i></span>
-              <span class="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-semibold">TEAM 01</span>
-            </div>
-            <div class="mt-8">
-              <h3 class="text-3xl font-extrabold">สีแดง</h3>
-              <p class="text-sm text-white/90 mt-1">พลัง • ความกล้าหาญ • มุ่งมั่น</p>
-            </div>
+            <div class="flex justify-between items-start"><span class="rounded-2xl bg-white/25 backdrop-blur-sm w-14 h-14 flex items-center justify-center text-2xl shadow-inner"><i class="fa-solid fa-fire-flame-curved"></i></span><span class="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-semibold">TEAM 01</span></div>
+            <div class="mt-8"><h3 class="text-3xl font-extrabold">สีแดง</h3><p class="text-sm text-white/90 mt-1">พลัง • ความกล้าหาญ • มุ่งมั่น</p></div>
           </button>
           <button class="color-card yellow-card rounded-[28px] p-6 sm:p-7 text-white text-left min-h-[195px]" onclick="chooseColor('เหลือง')">
-            <div class="flex justify-between items-start">
-              <span class="rounded-2xl bg-white/25 backdrop-blur-sm w-14 h-14 flex items-center justify-center text-2xl shadow-inner"><i class="fa-solid fa-sun"></i></span>
-              <span class="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-semibold">TEAM 02</span>
-            </div>
-            <div class="mt-8">
-              <h3 class="text-3xl font-extrabold">สีเหลือง</h3>
-              <p class="text-sm text-white/95 mt-1">สดใส • สามัคคี • สร้างสรรค์</p>
-            </div>
+            <div class="flex justify-between items-start"><span class="rounded-2xl bg-white/25 backdrop-blur-sm w-14 h-14 flex items-center justify-center text-2xl shadow-inner"><i class="fa-solid fa-sun"></i></span><span class="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-semibold">TEAM 02</span></div>
+            <div class="mt-8"><h3 class="text-3xl font-extrabold">สีเหลือง</h3><p class="text-sm text-white/95 mt-1">สดใส • สามัคคี • สร้างสรรค์</p></div>
           </button>
           <button class="color-card green-card rounded-[28px] p-6 sm:p-7 text-white text-left min-h-[195px]" onclick="chooseColor('เขียว')">
-            <div class="flex justify-between items-start">
-              <span class="rounded-2xl bg-white/25 backdrop-blur-sm w-14 h-14 flex items-center justify-center text-2xl shadow-inner"><i class="fa-solid fa-leaf"></i></span>
-              <span class="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-semibold">TEAM 03</span>
-            </div>
-            <div class="mt-8">
-              <h3 class="text-3xl font-extrabold">สีเขียว</h3>
-              <p class="text-sm text-white/90 mt-1">เติบโต • แข็งแกร่ง • มีน้ำใจ</p>
-            </div>
+            <div class="flex justify-between items-start"><span class="rounded-2xl bg-white/25 backdrop-blur-sm w-14 h-14 flex items-center justify-center text-2xl shadow-inner"><i class="fa-solid fa-leaf"></i></span><span class="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-semibold">TEAM 03</span></div>
+            <div class="mt-8"><h3 class="text-3xl font-extrabold">สีเขียว</h3><p class="text-sm text-white/90 mt-1">เติบโต • แข็งแกร่ง • มีน้ำใจ</p></div>
           </button>
           <button class="color-card blue-card rounded-[28px] p-6 sm:p-7 text-white text-left min-h-[195px]" onclick="chooseColor('ฟ้า')">
-            <div class="flex justify-between items-start">
-              <span class="rounded-2xl bg-white/25 backdrop-blur-sm w-14 h-14 flex items-center justify-center text-2xl shadow-inner"><i class="fa-solid fa-water"></i></span>
-              <span class="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-semibold">TEAM 04</span>
-            </div>
-            <div class="mt-8">
-              <h3 class="text-3xl font-extrabold">สีฟ้า</h3>
-              <p class="text-sm text-white/90 mt-1">มิตรภาพ • ความสงบ • เป็นหนึ่งเดียว</p>
-            </div>
+            <div class="flex justify-between items-start"><span class="rounded-2xl bg-white/25 backdrop-blur-sm w-14 h-14 flex items-center justify-center text-2xl shadow-inner"><i class="fa-solid fa-water"></i></span><span class="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-semibold">TEAM 04</span></div>
+            <div class="mt-8"><h3 class="text-3xl font-extrabold">สีฟ้า</h3><p class="text-sm text-white/90 mt-1">มิตรภาพ • ความสงบ • เป็นหนึ่งเดียว</p></div>
           </button>
         </div>
         <div class="glass rounded-3xl p-5 sm:p-6 mt-8 flex flex-col sm:flex-row items-center gap-4">
           <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-xl shadow-md shadow-sky-500/25 shrink-0"><i class="fa-solid fa-circle-info"></i></div>
-          <div class="flex-1 text-center sm:text-left">
-            <h3 class="font-bold">คำแนะนำก่อนลงทะเบียน</h3>
-            <p class="muted text-sm">เตรียมรหัสนักศึกษา 11 หลัก และตรวจสอบชื่อ-นามสกุล สาขาวิชา ชั้นปี และห้องให้ถูกต้อง</p>
-          </div>
+          <div class="flex-1 text-center sm:text-left"><h3 class="font-bold">คำแนะนำก่อนลงทะเบียน</h3><p class="muted text-sm">เตรียมรหัสนักศึกษา 11 หลัก และตรวจสอบชื่อ-นามสกุล สาขาวิชา ชั้นปี และห้องให้ถูกต้อง</p></div>
           <span class="text-xs font-semibold rounded-full bg-sky-500/12 text-sky-600 px-3.5 py-2 border border-sky-500/20">ลงทะเบียน 1 ครั้ง / คน</span>
         </div>
       </section>
@@ -265,11 +138,7 @@
         <div class="glass rounded-[30px] p-5 sm:p-8">
           <div class="flex items-center gap-4 mb-7 pb-5 border-b border-slate-300/30">
             <div id="selectedColorIcon" class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl text-white shadow-lg"></div>
-            <div>
-              <p class="text-xs font-semibold tracking-wider text-sky-600">STUDENT REGISTRATION</p>
-              <h2 class="text-2xl sm:text-3xl font-extrabold">แบบฟอร์มลงทะเบียนเข้าสี</h2>
-              <p id="selectedColorText" class="muted text-sm"></p>
-            </div>
+            <div><p class="text-xs font-semibold tracking-wider text-sky-600">STUDENT REGISTRATION</p><h2 class="text-2xl sm:text-3xl font-extrabold">แบบฟอร์มลงทะเบียนเข้าสี</h2><p id="selectedColorText" class="muted text-sm"></p></div>
           </div>
           <form id="registrationForm" class="space-y-5">
             <input type="hidden" id="colorInput">
@@ -288,55 +157,21 @@
 
       <section id="adminView" class="hidden-view">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-          <div>
-            <p class="text-xs text-sky-600 font-semibold tracking-widest">ADMIN CONTROL CENTER</p>
-            <h2 class="text-3xl font-extrabold title-gradient">Dashboard ผู้ดูแลระบบ</h2>
-            <p class="muted text-sm mt-1">จัดการข้อมูลนักศึกษาและตรวจสอบการเข้าร่วมกิจกรรม</p>
-          </div>
+          <div><p class="text-xs text-sky-600 font-semibold tracking-widest">ADMIN CONTROL CENTER</p><h2 class="text-3xl font-extrabold title-gradient">Dashboard ผู้ดูแลระบบ</h2><p class="muted text-sm mt-1">จัดการข้อมูลนักศึกษาและตรวจสอบการเข้าร่วมกิจกรรม</p></div>
           <div class="flex flex-wrap gap-2">
             <button onclick="refreshDashboard()" class="btn glass rounded-xl px-4 py-2.5 text-sm font-medium"><i class="fa-solid fa-rotate text-sky-500 mr-2"></i>รีเฟรช</button>
             <button onclick="logoutAdmin()" class="btn rounded-xl px-4 py-2.5 bg-rose-500/12 text-rose-600 border border-rose-500/20 text-sm font-medium"><i class="fa-solid fa-right-from-bracket mr-2"></i>ออกจากระบบ</button>
           </div>
         </div>
         <div class="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-          <div class="kpi-card glass rounded-3xl p-5 border-t-4 border-t-sky-500">
-            <p class="muted text-sm font-medium">ลงทะเบียนทั้งหมด</p>
-            <div class="flex items-end justify-between mt-3">
-              <strong id="totalCount" class="text-3xl font-extrabold">0</strong>
-              <span class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-600 flex items-center justify-center text-xl"><i class="fa-solid fa-users"></i></span>
-            </div>
-          </div>
-          <div class="kpi-card glass rounded-3xl p-5 border-t-4 border-t-emerald-500">
-            <p class="muted text-sm font-medium">มาเข้าร่วม</p>
-            <div class="flex items-end justify-between mt-3">
-              <strong id="presentCount" class="text-3xl font-extrabold text-emerald-500">0</strong>
-              <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-xl"><i class="fa-solid fa-user-check"></i></span>
-            </div>
-          </div>
-          <div class="kpi-card glass rounded-3xl p-5 border-t-4 border-t-rose-500">
-            <p class="muted text-sm font-medium">ไม่มา</p>
-            <div class="flex items-end justify-between mt-3">
-              <strong id="absentCount" class="text-3xl font-extrabold text-rose-500">0</strong>
-              <span class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-xl"><i class="fa-solid fa-user-xmark"></i></span>
-            </div>
-          </div>
-          <div class="kpi-card glass rounded-3xl p-5 border-t-4 border-t-violet-500">
-            <p class="muted text-sm font-medium">เปอร์เซ็นต์การเข้าร่วม</p>
-            <div class="flex items-end justify-between mt-3">
-              <strong id="attendanceRate" class="text-3xl font-extrabold text-violet-500">0%</strong>
-              <span class="w-11 h-11 rounded-2xl bg-violet-500/15 text-violet-500 flex items-center justify-center text-xl"><i class="fa-solid fa-chart-line"></i></span>
-            </div>
-          </div>
+          <div class="kpi-card glass rounded-3xl p-5 border-t-4 border-t-sky-500"><p class="muted text-sm font-medium">ลงทะเบียนทั้งหมด</p><div class="flex items-end justify-between mt-3"><strong id="totalCount" class="text-3xl font-extrabold">0</strong><span class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-600 flex items-center justify-center text-xl"><i class="fa-solid fa-users"></i></span></div></div>
+          <div class="kpi-card glass rounded-3xl p-5 border-t-4 border-t-emerald-500"><p class="muted text-sm font-medium">มาเข้าร่วม</p><div class="flex items-end justify-between mt-3"><strong id="presentCount" class="text-3xl font-extrabold text-emerald-500">0</strong><span class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-xl"><i class="fa-solid fa-user-check"></i></span></div></div>
+          <div class="kpi-card glass rounded-3xl p-5 border-t-4 border-t-rose-500"><p class="muted text-sm font-medium">ไม่มา</p><div class="flex items-end justify-between mt-3"><strong id="absentCount" class="text-3xl font-extrabold text-rose-500">0</strong><span class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-xl"><i class="fa-solid fa-user-xmark"></i></span></div></div>
+          <div class="kpi-card glass rounded-3xl p-5 border-t-4 border-t-violet-500"><p class="muted text-sm font-medium">เปอร์เซ็นต์การเข้าร่วม</p><div class="flex items-end justify-between mt-3"><strong id="attendanceRate" class="text-3xl font-extrabold text-violet-500">0%</strong><span class="w-11 h-11 rounded-2xl bg-violet-500/15 text-violet-500 flex items-center justify-center text-xl"><i class="fa-solid fa-chart-line"></i></span></div></div>
         </div>
         <div class="grid grid-cols-1 xl:grid-cols-5 gap-5 mb-6">
-          <div class="glass rounded-3xl p-5 xl:col-span-2">
-            <h3 class="font-bold mb-4 flex items-center gap-2"><span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center text-sm"><i class="fa-solid fa-palette"></i></span>สรุปตามสี</h3>
-            <div class="h-64"><canvas id="colorChart"></canvas></div>
-          </div>
-          <div class="glass rounded-3xl p-5 xl:col-span-3">
-            <h3 class="font-bold mb-4 flex items-center gap-2"><span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-sm"><i class="fa-solid fa-chart-column"></i></span>สถิติแยกตามสาขาวิชา</h3>
-            <div class="h-64"><canvas id="majorChart"></canvas></div>
-          </div>
+          <div class="glass rounded-3xl p-5 xl:col-span-2"><h3 class="font-bold mb-4 flex items-center gap-2"><span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center text-sm"><i class="fa-solid fa-palette"></i></span>สรุปตามสี</h3><div class="h-64"><canvas id="colorChart"></canvas></div></div>
+          <div class="glass rounded-3xl p-5 xl:col-span-3"><h3 class="font-bold mb-4 flex items-center gap-2"><span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-sm"><i class="fa-solid fa-chart-column"></i></span>สถิติแยกตามสาขาวิชา</h3><div class="h-64"><canvas id="majorChart"></canvas></div></div>
         </div>
         <div class="glass rounded-3xl p-5 sm:p-6">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
@@ -344,14 +179,7 @@
             <div class="flex flex-wrap gap-2">
               <input id="searchInput" class="field sm:w-56" placeholder="ค้นหารหัส / ชื่อ / สาขา">
               <select id="majorFilter" class="field sm:w-48"><option value="">ทุกสาขาวิชา</option></select>
-              <select id="yearFilter" class="field sm:w-36">
-                <option value="">ทุกชั้นปี</option>
-                <option value="ปวช.|1">ปวช. ปี 1</option>
-                <option value="ปวช.|2">ปวช. ปี 2</option>
-                <option value="ปวช.|3">ปวช. ปี 3</option>
-                <option value="ปวส.|1">ปวส. ปี 1</option>
-                <option value="ปวส.|2">ปวส. ปี 2</option>
-              </select>
+              <select id="yearFilter" class="field sm:w-36"><option value="">ทุกชั้นปี</option><option value="ปวช.|1">ปวช. ปี 1</option><option value="ปวช.|2">ปวช. ปี 2</option><option value="ปวช.|3">ปวช. ปี 3</option><option value="ปวส.|1">ปวส. ปี 1</option><option value="ปวส.|2">ปวส. ปี 2</option></select>
               <select id="colorFilter" class="field sm:w-32"><option value="">ทุกสี</option><option>แดง</option><option>เหลือง</option><option>เขียว</option><option>ฟ้า</option></select>
               <select id="statusFilter" class="field sm:w-32"><option value="">ทุกสถานะ</option><option>มา</option><option>ไม่มา</option></select>
             </div>
@@ -373,327 +201,60 @@
     <button id="fabBtn" class="pointer-events-auto btn w-14 h-14 rounded-full bg-gradient-to-br from-blue-600 via-sky-500 to-teal-400 text-white text-xl shadow-xl shadow-sky-500/35"><i class="fa-solid fa-bolt"></i></button>
   </div>
 
+  <!-- ข้อมูลการเชื่อมต่อและโครงสร้างฝั่ง Backend (คงค่าเดิมไว้ในหน้าเดียว) -->
+  <script type="application/json" id="gasConfig">
+    {
+      "SPREADSHEET_ID": "1lZ8vX8Q091DD-1RCG4Po20l4ObIhKtnjHuSO-CNAGxg",
+      "SHEET_NAME": "รายชื่อนักศึกษา",
+      "LOG_SHEET_NAME": "ประวัติการเช็คชื่อ",
+      "TIMEZONE": "Asia/Bangkok",
+      "ADMIN_USER": "admin",
+      "ADMIN_PASSWORD": "1234",
+      "SESSION_SECONDS": 21600,
+      "API_URL": ""
+    }
+  </script>
+
   <script>
-    // เปลี่ยนเป็น Web App URL (/exec) ของ Google Apps Script ที่ Deploy แล้ว
-    const API_URL = 'https://script.google.com/macros/s/ใส่_DEPLOYMENT_ID_ของคุณ/exec';
+    const GAS_CONFIG = JSON.parse(document.getElementById('gasConfig').textContent);
+    const MAJORS = {'ปวช.':['การบัญชี','การตลาด','ธุรกิจค้าปลีก','การจัดการสำนักงานดิจิทัล','คหกรรมศาสตร์','การโรงแรม','โลจิสติกส์','อาหารและโภชนาการ','วิจิตรศิลป์','การออกแบบ','การถ่ายภาพและมัลติมีเดีย','ดิจิทัลกราฟิก','แฟชั่นและสิ่งทอ','เทคโนโลยีสารสนเทศ','เทคโนโลยีธุรกิจดิจิทัล'],'ปวส.':['การบัญชี','การตลาด','การจัดการธุรกิจค้าปลีก','การจัดการสำนักงานดิจิทัล','การบริหารงานคหกรรมศาสตร์','การโรงแรม','การจัดการโลจิสติกส์และซัพพลายเชน','อาหารและโภชนาการ','วิจิตรศิลป์','การออกแบบ','การถ่ายภาพและมัลติมีเดีย','ดิจิทัลกราฟิก','เทคโนโลยีแฟชั่นและสิ่งทอ','เทคโนโลยีธุรกิจดิจิทัล']};
+    const COLOR_META = {'แดง':{cls:'bg-gradient-to-br from-rose-500 to-red-600',icon:'fa-fire-flame-curved',hex:'#ef4444'},'เหลือง':{cls:'bg-gradient-to-br from-amber-400 to-orange-500',icon:'fa-sun',hex:'#f59e0b'},'เขียว':{cls:'bg-gradient-to-br from-emerald-400 to-green-600',icon:'fa-leaf',hex:'#10b981'},'ฟ้า':{cls:'bg-gradient-to-br from-sky-400 to-blue-600',icon:'fa-water',hex:'#0ea5e9'}};
+    let selectedColor='',adminToken=sessionStorage.getItem('sportsAdminToken')||'',dashboardStudents=[],lastSummary=null,colorChart=null,majorChart=null;
+    const $=id=>document.getElementById(id);
 
-    const MAJORS = {
-      'ปวช.': ['การบัญชี','การตลาด','ธุรกิจค้าปลีก','การจัดการสำนักงานดิจิทัล','คหกรรมศาสตร์','การโรงแรม','โลจิสติกส์','อาหารและโภชนาการ','วิจิตรศิลป์','การออกแบบ','การถ่ายภาพและมัลติมีเดีย','ดิจิทัลกราฟิก','แฟชั่นและสิ่งทอ','เทคโนโลยีสารสนเทศ','เทคโนโลยีธุรกิจดิจิทัล'],
-      'ปวส.': ['การบัญชี','การตลาด','การจัดการธุรกิจค้าปลีก','การจัดการสำนักงานดิจิทัล','การบริหารงานคหกรรมศาสตร์','การโรงแรม','การจัดการโลจิสติกส์และซัพพลายเชน','อาหารและโภชนาการ','วิจิตรศิลป์','การออกแบบ','การถ่ายภาพและมัลติมีเดีย','ดิจิทัลกราฟิก','เทคโนโลยีแฟชั่นและสิ่งทอ','เทคโนโลยีธุรกิจดิจิทัล']
-    };
-    const COLOR_META = {
-      'แดง': { cls: 'bg-gradient-to-br from-rose-500 to-red-600', icon: 'fa-fire-flame-curved', hex: '#ef4444' },
-      'เหลือง': { cls: 'bg-gradient-to-br from-amber-400 to-orange-500', icon: 'fa-sun', hex: '#f59e0b' },
-      'เขียว': { cls: 'bg-gradient-to-br from-emerald-400 to-green-600', icon: 'fa-leaf', hex: '#10b981' },
-      'ฟ้า': { cls: 'bg-gradient-to-br from-sky-400 to-blue-600', icon: 'fa-water', hex: '#0ea5e9' }
-    };
-
-    let selectedColor = '';
-    let adminToken = sessionStorage.getItem('sportsAdminToken') || '';
-    let dashboardStudents = [];
-    let lastSummary = null;
-    let colorChart = null;
-    let majorChart = null;
-
-    const $ = id => document.getElementById(id);
-
-    async function callAPI(action, payload = {}) {
-      const res = await fetch(API_URL, {
+    function callBackend(fnName, args = []) {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        return new Promise((resolve, reject) => {
+          const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+          runner[fnName](...args);
+        });
+      }
+      if (!GAS_CONFIG.API_URL) {
+        return Promise.reject(new Error('เปิดบน GitHub Pages ต้องใส่ Web App URL (/exec) ใน gasConfig.API_URL และเพิ่ม doPost(e) ใน Apps Script'));
+      }
+      return fetch(GAS_CONFIG.API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, ...payload })
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
+        body: JSON.stringify({ action: fnName, args, spreadsheetId: GAS_CONFIG.SPREADSHEET_ID })
+      }).then(r => r.json());
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      if (localStorage.getItem('sportsTheme') === 'dark') {
-        document.body.classList.add('dark');
-        $('themeBtn').innerHTML = '<i class="fa-solid fa-sun"></i>';
-      }
-      startClock();
-      checkConnection();
-      $('themeBtn').addEventListener('click', toggleTheme);
-      $('fabBtn').addEventListener('click', () => $('fabMenu').classList.toggle('open'));
-      $('adminOpenBtn').addEventListener('click', openAdminLogin);
-      $('level').addEventListener('change', updateAcademicOptions);
-      $('studentId').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11));
-      $('registrationForm').addEventListener('submit', submitRegistration);
-      [...new Set([...MAJORS['ปวช.'], ...MAJORS['ปวส.']])].forEach(m => $('majorFilter').add(new Option(m, m)));
-      ['searchInput', 'majorFilter', 'yearFilter', 'colorFilter', 'statusFilter'].forEach(id =>
-        $(id).addEventListener(id === 'searchInput' ? 'input' : 'change', renderStudentTable)
-      );
-      if (adminToken) refreshDashboard(true);
-    });
-
-    function startClock() {
-      const update = () => {
-        const d = new Date();
-        $('clock').textContent = d.toLocaleTimeString('th-TH', { hour12: false });
-        $('thaiDate').textContent = new Intl.DateTimeFormat('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
-      };
-      update();
-      setInterval(update, 1000);
-    }
-
-    function toggleTheme() {
-      document.body.classList.toggle('dark');
-      const dark = document.body.classList.contains('dark');
-      $('themeBtn').innerHTML = `<i class="fa-solid ${dark ? 'fa-sun' : 'fa-moon'}"></i>`;
-      localStorage.setItem('sportsTheme', dark ? 'dark' : 'light');
-      if (lastSummary) renderCharts(lastSummary);
-    }
-
-    function setConnection(state) {
-      const el = $('connectionBadge');
-      if (state === 'loading') {
-        el.className = 'inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold bg-amber-500/12 text-amber-600';
-        el.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span><span>กำลังโหลด</span>';
-      } else if (state === 'online') {
-        el.className = 'inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold bg-emerald-500/12 text-emerald-600';
-        el.innerHTML = '<span class="status-dot"></span><span>ออนไลน์</span>';
-      } else {
-        el.className = 'inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold bg-rose-500/12 text-rose-500';
-        el.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>ออฟไลน์</span>';
-      }
-    }
-
-    async function checkConnection(showAlert = false) {
-      setConnection('loading');
-      try {
-        const r = await callAPI('getHealth');
-        setConnection(r && r.success ? 'online' : 'offline');
-        if (showAlert) {
-          Swal.fire({
-            icon: r && r.success ? 'success' : 'error',
-            title: r && r.success ? 'เชื่อมต่อสำเร็จ' : 'เชื่อมต่อไม่สำเร็จ',
-            text: r && r.success ? 'เชื่อมต่อ Google Sheets ได้แล้ว' : (r.message || 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้')
-          });
-        }
-      } catch (e) {
-        setConnection('offline');
-        if (showAlert) Swal.fire('เชื่อมต่อไม่สำเร็จ', e.message || 'ตรวจสอบ URL และสิทธิ์การตั้งค่า Apps Script', 'error');
-      }
-    }
-
-    function showView(name) {
-      ['homeView', 'registerView', 'adminView'].forEach(id => $(id).classList.toggle('hidden-view', id !== name));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      $('fabMenu').classList.remove('open');
-    }
-
-    function chooseColor(color) {
-      selectedColor = color;
-      $('colorInput').value = color;
-      $('selectedColorText').textContent = 'คุณเลือกสี' + color + ' — กรุณากรอกข้อมูลให้ครบถ้วน';
-      const m = COLOR_META[color];
-      $('selectedColorIcon').className = `w-14 h-14 rounded-2xl flex items-center justify-center text-2xl text-white shadow-lg ${m.cls}`;
-      $('selectedColorIcon').innerHTML = `<i class="fa-solid ${m.icon}"></i>`;
-      showView('registerView');
-    }
-
-    function goHome() { showView('homeView'); }
-
-    function updateAcademicOptions() {
-      const level = $('level').value;
-      const major = $('major'), year = $('year');
-      major.innerHTML = '<option value="">เลือกสาขาวิชา</option>';
-      year.innerHTML = '<option value="">เลือกชั้นปี</option>';
-      if (!level) { major.disabled = year.disabled = true; return; }
-      MAJORS[level].forEach(x => major.add(new Option(x, x)));
-      (level === 'ปวช.' ? ['1', '2', '3'] : ['1', '2']).forEach(x => year.add(new Option(x, x)));
-      major.disabled = year.disabled = false;
-    }
-
-    async function submitRegistration(e) {
-      e.preventDefault();
-      const form = {
-        studentId: $('studentId').value,
-        prefix: $('prefix').value,
-        firstName: $('firstName').value.trim(),
-        lastName: $('lastName').value.trim(),
-        level: $('level').value,
-        major: $('major').value,
-        year: $('year').value,
-        room: $('room').value,
-        color: selectedColor
-      };
-      if (!/^\d{11}$/.test(form.studentId)) {
-        Swal.fire('รหัสนักศึกษาไม่ถูกต้อง', 'กรุณากรอกรหัสนักศึกษาเป็นตัวเลข 11 หลัก', 'warning');
-        return;
-      }
-      const btn = $('submitRegistration');
-      btn.disabled = true;
-      btn.innerHTML = '<span class="loader inline-block align-middle mr-2"></span>กำลังบันทึก...';
-      setConnection('loading');
-      try {
-        const r = await callAPI('registerStudent', { form });
-        checkConnection();
-        if (r.success) {
-          $('registrationForm').reset();
-          $('major').disabled = $('year').disabled = true;
-          Swal.fire({ icon: 'success', title: 'ลงทะเบียนสำเร็จ!', text: r.message, confirmButtonText: 'กลับหน้าหลัก' }).then(goHome);
-        } else {
-          Swal.fire('ไม่สามารถลงทะเบียนได้', r.message, 'warning');
-        }
-      } catch (err) {
-        setConnection('offline');
-        Swal.fire('เกิดข้อผิดพลาด', err.message || 'ไม่สามารถบันทึกข้อมูลได้', 'error');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i>ยืนยันลงทะเบียน';
-      }
-    }
-
-    async function openAdminLogin() {
-      if (adminToken) { refreshDashboard(); return; }
-      const result = await Swal.fire({
-        title: 'เข้าสู่ระบบผู้ดูแล',
-        html: '<div class="text-left text-sm mb-2">ชื่อผู้ใช้</div><input id="swalUser" class="swal2-input" placeholder="Username"><div class="text-left text-sm mt-4 mb-2">รหัสผ่าน</div><input id="swalPass" type="password" class="swal2-input" placeholder="Password">',
-        focusConfirm: false,
-        showCancelButton: true,
-        confirmButtonText: 'เข้าสู่ระบบ',
-        cancelButtonText: 'ยกเลิก',
-        preConfirm: () => {
-          const u = document.getElementById('swalUser').value;
-          const p = document.getElementById('swalPass').value;
-          if (!u || !p) { Swal.showValidationMessage('กรุณากรอกชื่อผู้ใช้และรหัสผ่าน'); return false; }
-          return { u, p };
-        }
-      });
-      if (!result.isConfirmed) return;
-      Swal.fire({ title: 'กำลังตรวจสอบ...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-      try {
-        const r = await callAPI('adminLogin', { username: result.value.u, password: result.value.p });
-        if (r.success) {
-          adminToken = r.token;
-          sessionStorage.setItem('sportsAdminToken', adminToken);
-          Swal.close();
-          refreshDashboard();
-        } else {
-          Swal.fire('เข้าสู่ระบบไม่สำเร็จ', r.message, 'error');
-        }
-      } catch (e) {
-        Swal.fire('เกิดข้อผิดพลาด', e.message, 'error');
-      }
-    }
-
-    async function refreshDashboard(silent = false) {
-      if (!silent) showView('adminView');
-      setConnection('loading');
-      try {
-        const r = await callAPI('getDashboardData', { token: adminToken });
-        if (!r.success) {
-          if (r.unauthorized) logoutAdmin();
-          throw new Error(r.message || 'โหลดข้อมูลไม่สำเร็จ');
-        }
-        setConnection('online');
-        dashboardStudents = r.students || [];
-        lastSummary = r.summary || {};
-        $('totalCount').textContent = lastSummary.total ?? dashboardStudents.length;
-        $('presentCount').textContent = lastSummary.present ?? 0;
-        $('absentCount').textContent = lastSummary.absent ?? 0;
-        $('attendanceRate').textContent = `${lastSummary.rate ?? 0}%`;
-        $('lastUpdated').textContent = 'อัปเดตล่าสุด: ' + new Date().toLocaleTimeString('th-TH', { hour12: false });
-        renderCharts(lastSummary);
-        renderStudentTable();
-        if (!silent) showView('adminView');
-      } catch (e) {
-        setConnection('offline');
-        if (!silent) Swal.fire('เกิดข้อผิดพลาด', e.message, 'error');
-      }
-    }
-
-    function renderStudentTable() {
-      const q = $('searchInput').value.trim().toLowerCase();
-      const major = $('majorFilter').value;
-      const yearVal = $('yearFilter').value;
-      const color = $('colorFilter').value;
-      const status = $('statusFilter').value;
-
-      const filtered = dashboardStudents.filter(s => {
-        const matchQ = !q || [s.studentId, s.firstName, s.lastName, s.major].some(v => String(v || '').toLowerCase().includes(q));
-        const matchMajor = !major || s.major === major;
-        const matchYear = !yearVal || `${s.level}|${s.year}` === yearVal;
-        const matchColor = !color || s.color === color;
-        const matchStatus = !status || s.status === status;
-        return matchQ && matchMajor && matchYear && matchColor && matchStatus;
-      });
-
-      $('tableCount').textContent = `แสดง ${filtered.length} จาก ${dashboardStudents.length} รายการ`;
-      if (!filtered.length) {
-        $('studentTable').innerHTML = '<tr><td colspan="10" class="text-center muted py-10">ไม่พบข้อมูลที่ค้นหา</td></tr>';
-        return;
-      }
-
-      $('studentTable').innerHTML = filtered.map((s, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td class="font-mono">${s.studentId || '-'}</td>
-          <td>${s.prefix || '-'}</td>
-          <td>${s.firstName || '-'}</td>
-          <td>${s.lastName || '-'}</td>
-          <td>${s.major || '-'} (${s.level || ''}${s.year || ''}/${s.room || ''})</td>
-          <td><span class="font-semibold" style="color:${COLOR_META[s.color]?.hex || '#64748b'}">${s.color || '-'}</span></td>
-          <td><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${s.status === 'มา' ? 'badge-present' : 'badge-absent'}">${s.status || 'ไม่มา'}</span></td>
-          <td class="text-xs muted">${s.timestamp || '-'}</td>
-          <td><button onclick="toggleStatus('${s.studentId}','${s.status === 'มา' ? 'ไม่มา' : 'มา'}')" class="btn text-xs px-2.5 py-1 rounded-lg bg-sky-500/12 text-sky-600">สลับสถานะ</button></td>
-        </tr>
-      `).join('');
-    }
-
-    async function toggleStatus(studentId, nextStatus) {
-      try {
-        const r = await callAPI('updateStatus', { token: adminToken, studentId, status: nextStatus });
-        if (r.success) refreshDashboard(true);
-        else Swal.fire('อัปเดตไม่สำเร็จ', r.message, 'error');
-      } catch (e) {
-        Swal.fire('เกิดข้อผิดพลาด', e.message, 'error');
-      }
-    }
-
-    function renderCharts(summary) {
-      const isDark = document.body.classList.contains('dark');
-      const textColor = isDark ? '#e2e8f0' : '#334155';
-      const gridColor = isDark ? 'rgba(148,163,184,.15)' : 'rgba(148,163,184,.25)';
-
-      if (colorChart) colorChart.destroy();
-      const byColor = summary?.byColor || { 'แดง': 0, 'เหลือง': 0, 'เขียว': 0, 'ฟ้า': 0 };
-      colorChart = new Chart($('colorChart'), {
-        type: 'doughnut',
-        data: {
-          labels: ['แดง', 'เหลือง', 'เขียว', 'ฟ้า'],
-          datasets: [{ data: ['แดง', 'เหลือง', 'เขียว', 'ฟ้า'].map(k => byColor[k] || 0), backgroundColor: ['#ef4444', '#f59e0b', '#10b981', '#0ea5e9'], borderWidth: 0 }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: textColor } } } }
-      });
-
-      if (majorChart) majorChart.destroy();
-      const byMajor = summary?.byMajor || {};
-      majorChart = new Chart($('majorChart'), {
-        type: 'bar',
-        data: {
-          labels: Object.keys(byMajor),
-          datasets: [{ label: 'จำนวน (คน)', data: Object.values(byMajor), backgroundColor: '#0ea5e9', borderRadius: 8 }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: textColor }, grid: { display: false } },
-            y: { ticks: { color: textColor, precision: 0 }, grid: { color: gridColor } }
-          }
-        }
-      });
-    }
-
-    function logoutAdmin() {
-      adminToken = '';
-      sessionStorage.removeItem('sportsAdminToken');
-      goHome();
-    }
+    document.addEventListener('DOMContentLoaded',()=>{if(localStorage.getItem('sportsTheme')==='dark'){document.body.classList.add('dark');$('themeBtn').innerHTML='<i class="fa-solid fa-sun"></i>'}startClock();checkConnection();$('themeBtn').addEventListener('click',toggleTheme);$('fabBtn').addEventListener('click',()=>$('fabMenu').classList.toggle('open'));$('adminOpenBtn').addEventListener('click',openAdminLogin);$('level').addEventListener('change',updateAcademicOptions);$('studentId').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,11));$('registrationForm').addEventListener('submit',submitRegistration);[...new Set([...MAJORS['ปวช.'],...MAJORS['ปวส.']])].forEach(m=>$('majorFilter').add(new Option(m,m)));['searchInput','majorFilter','yearFilter','colorFilter','statusFilter'].forEach(id=>$(id).addEventListener(id==='searchInput'?'input':'change',renderStudentTable));if(adminToken)refreshDashboard(true)});
+    function startClock(){const update=()=>{const d=new Date();$('clock').textContent=d.toLocaleTimeString('th-TH',{hour12:false});$('thaiDate').textContent=new Intl.DateTimeFormat('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d)};update();setInterval(update,1000)}
+    function toggleTheme(){document.body.classList.toggle('dark');const dark=document.body.classList.contains('dark');$('themeBtn').innerHTML=`<i class="fa-solid ${dark?'fa-sun':'fa-moon'}"></i>`;localStorage.setItem('sportsTheme',dark?'dark':'light');if(lastSummary)renderCharts(lastSummary)}
+    function setConnection(state){const el=$('connectionBadge');if(state==='loading'){el.className='inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold bg-amber-500/12 text-amber-600';el.innerHTML='<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span><span>กำลังโหลด</span>'}else if(state==='online'){el.className='inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold bg-emerald-500/12 text-emerald-600';el.innerHTML='<span class="status-dot"></span><span>ออนไลน์</span>'}else{el.className='inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold bg-rose-500/12 text-rose-500';el.innerHTML='<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>ออฟไลน์</span>'}}
+    function checkConnection(showAlert=false){setConnection('loading');callBackend('getHealth').then(r=>{setConnection(r&&r.success?'online':'offline');if(showAlert)Swal.fire({icon:r&&r.success?'success':'error',title:r&&r.success?'เชื่อมต่อสำเร็จ':'เชื่อมต่อไม่สำเร็จ',text:r&&r.success?'เชื่อมต่อ Google Sheets ได้แล้ว':(r.message||'ไม่สามารถเชื่อมต่อฐานข้อมูลได้')})}).catch(e=>{setConnection('offline');if(showAlert)Swal.fire('เชื่อมต่อไม่สำเร็จ',e.message||'ตรวจสอบสิทธิ์และการตั้งค่า Apps Script','error')})}
+    function showView(name){['homeView','registerView','adminView'].forEach(id=>$(id).classList.toggle('hidden-view',id!==name));window.scrollTo({top:0,behavior:'smooth'});$('fabMenu').classList.remove('open')}
+    function chooseColor(color){selectedColor=color;$('colorInput').value=color;$('selectedColorText').textContent='คุณเลือกสี'+color+' — กรุณากรอกข้อมูลให้ครบถ้วน';const m=COLOR_META[color];$('selectedColorIcon').className=`w-14 h-14 rounded-2xl flex items-center justify-center text-2xl text-white shadow-lg ${m.cls}`;$('selectedColorIcon').innerHTML=`<i class="fa-solid ${m.icon}"></i>`;showView('registerView')}
+    function goHome(){showView('homeView')}
+    function updateAcademicOptions(){const level=$('level').value;const major=$('major'),year=$('year');major.innerHTML='<option value="">เลือกสาขาวิชา</option>';year.innerHTML='<option value="">เลือกชั้นปี</option>';if(!level){major.disabled=year.disabled=true;return}MAJORS[level].forEach(x=>major.add(new Option(x,x)));(level==='ปวช.'?['1','2','3']:['1','2']).forEach(x=>year.add(new Option(x,x)));major.disabled=year.disabled=false}
+    function submitRegistration(e){e.preventDefault();const form={studentId:$('studentId').value,prefix:$('prefix').value,firstName:$('firstName').value.trim(),lastName:$('lastName').value.trim(),level:$('level').value,major:$('major').value,year:$('year').value,room:$('room').value,color:selectedColor};if(!/^\d{11}$/.test(form.studentId)){Swal.fire('รหัสนักศึกษาไม่ถูกต้อง','กรุณากรอกรหัสนักศึกษาเป็นตัวเลข 11 หลัก','warning');return}const btn=$('submitRegistration');btn.disabled=true;btn.innerHTML='<span class="loader inline-block align-middle mr-2"></span>กำลังบันทึก...';setConnection('loading');callBackend('registerStudent',[form]).then(r=>{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-paper-plane mr-2"></i>ยืนยันลงทะเบียน';checkConnection();if(r.success){$('registrationForm').reset();$('major').disabled=$('year').disabled=true;Swal.fire({icon:'success',title:'ลงทะเบียนสำเร็จ!',text:r.message,confirmButtonText:'กลับหน้าหลัก'}).then(goHome)}else Swal.fire('ไม่สามารถลงทะเบียนได้',r.message,'warning')}).catch(err=>{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-paper-plane mr-2"></i>ยืนยันลงทะเบียน';setConnection('offline');Swal.fire('เกิดข้อผิดพลาด',err.message||'ไม่สามารถบันทึกข้อมูลได้','error')})}
+    async function openAdminLogin(){if(adminToken){refreshDashboard();return}const result=await Swal.fire({title:'เข้าสู่ระบบผู้ดูแล',html:'<div class="text-left text-sm mb-2">ชื่อผู้ใช้</div><input id="swalUser" class="swal2-input" placeholder="Username" value=""><div class="text-left text-sm mt-4 mb-2">รหัสผ่าน</div><input id="swalPass" type="password" class="swal2-input" placeholder="Password">',focusConfirm:false,showCancelButton:true,confirmButtonText:'เข้าสู่ระบบ',cancelButtonText:'ยกเลิก',preConfirm:()=>{const u=document.getElementById('swalUser').value,p=document.getElementById('swalPass').value;if(!u||!p){Swal.showValidationMessage('กรุณากรอกชื่อผู้ใช้และรหัสผ่าน');return false}return {u,p}}});if(!result.isConfirmed)return;Swal.fire({title:'กำลังตรวจสอบ...',allowOutsideClick:false,didOpen:()=>Swal.showLoading()});callBackend('adminLogin',[result.value.u,result.value.p]).then(r=>{if(r.success){adminToken=r.token;sessionStorage.setItem('sportsAdminToken',adminToken);Swal.close();refreshDashboard()}else Swal.fire('เข้าสู่ระบบไม่สำเร็จ',r.message,'error')}).catch(e=>Swal.fire('เกิดข้อผิดพลาด',e.message,'error'))}
+    function refreshDashboard(silent=false){if(!silent)showView('adminView');setConnection('loading');callBackend('getDashboard',[adminToken]).then(r=>{if(!r.success)throw new Error(r.message||'โหลดข้อมูลไม่สำเร็จ');setConnection('online');dashboardStudents=r.students||[];const s=r.summary||{};const byColorObj={};Object.keys(s.byColor||{}).forEach(k=>byColorObj[k]=(s.byColor[k]&&s.byColor[k].total)||0);const byMajorObj={};Object.keys(s.byMajor||{}).forEach(k=>byMajorObj[k]=(s.byMajor[k]&&s.byMajor[k].total)||0);const rate=s.total?Math.round(((s.present||0)/s.total)*100):0;lastSummary={total:s.total||0,present:s.present||0,absent:s.absent||0,rate,byColor:byColorObj,byMajor:byMajorObj};$('totalCount').textContent=lastSummary.total;$('presentCount').textContent=lastSummary.present;$('absentCount').textContent=lastSummary.absent;$('attendanceRate').textContent=`${rate}%`;$('lastUpdated').textContent='อัปเดตล่าสุด: '+new Date().toLocaleTimeString('th-TH',{hour12:false});renderCharts(lastSummary);renderStudentTable()}).catch(e=>{setConnection('offline');if(!silent)Swal.fire('เกิดข้อผิดพลาด',e.message,'error')})}
+    function renderStudentTable(){const q=$('searchInput').value.trim().toLowerCase(),major=$('majorFilter').value,yearVal=$('yearFilter').value,color=$('colorFilter').value,status=$('statusFilter').value;const filtered=dashboardStudents.filter(s=>(!q||[s.studentId,s.firstName,s.lastName,s.major].some(v=>String(v||'').toLowerCase().includes(q)))&&(!major||s.major===major)&&(!yearVal||`${s.level}|${s.year}`===yearVal)&&(!color||s.color===color)&&(!status||s.status===status));$('tableCount').textContent=`แสดง ${filtered.length} จาก ${dashboardStudents.length} รายการ`;if(!filtered.length){$('studentTable').innerHTML='<tr><td colspan="10" class="text-center muted py-10">ไม่พบข้อมูลที่ค้นหา</td></tr>';return}$('studentTable').innerHTML=filtered.map((s,i)=>`<tr><td>${i+1}</td><td class="font-mono">${s.studentId||'-'}</td><td>${s.prefix||'-'}</td><td>${s.firstName||'-'}</td><td>${s.lastName||'-'}</td><td>${s.major||'-'} (${s.level||''}${s.year||''}/${s.room||''})</td><td><span class="font-semibold" style="color:${COLOR_META[s.color]?.hex||'#64748b'}">${s.color||'-'}</span></td><td><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${s.status==='มา'?'badge-present':'badge-absent'}">${s.status||'ไม่มา'}</span></td><td class="text-xs muted">${s.attendanceTime||s.timestamp||'-'}</td><td><button onclick="toggleStatus('${s.studentId}','${s.status==='มา'?'ไม่มา':'มา'}')" class="btn text-xs px-2.5 py-1 rounded-lg bg-sky-500/12 text-sky-600">สลับสถานะ</button></td></tr>`).join('')}
+    function toggleStatus(studentId,nextStatus){callBackend('updateAttendance',[adminToken,studentId,nextStatus]).then(r=>{if(r.success)refreshDashboard(true);else Swal.fire('อัปเดตไม่สำเร็จ',r.message,'error')}).catch(e=>Swal.fire('เกิดข้อผิดพลาด',e.message,'error'))}
+    function renderCharts(summary){const isDark=document.body.classList.contains('dark'),textColor=isDark?'#e2e8f0':'#334155',gridColor=isDark?'rgba(148,163,184,.15)':'rgba(148,163,184,.25)';if(colorChart)colorChart.destroy();const byColor=summary?.byColor||{แดง:0,เหลือง:0,เขียว:0,ฟ้า:0};colorChart=new Chart($('colorChart'),{type:'doughnut',data:{labels:['แดง','เหลือง','เขียว','ฟ้า'],datasets:[{data:['แดง','เหลือง','เขียว','ฟ้า'].map(k=>byColor[k]||0),backgroundColor:['#ef4444','#f59e0b','#10b981','#0ea5e9'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:textColor}}}}});if(majorChart)majorChart.destroy();const byMajor=summary?.byMajor||{};majorChart=new Chart($('majorChart'),{type:'bar',data:{labels:Object.keys(byMajor),datasets:[{label:'จำนวน (คน)',data:Object.values(byMajor),backgroundColor:'#0ea5e9',borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:textColor},grid:{display:false}},y:{ticks:{color:textColor,precision:0},grid:{color:gridColor}}}}})}
+    function logoutAdmin(){callBackend('adminLogout',[adminToken]).catch(()=>{});adminToken='';sessionStorage.removeItem('sportsAdminToken');goHome()}
   </script>
 </body>
 </html>
